@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMUNIZA CAMAÇARI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4f7;
+    color: #243746;
+}
+
+header {
+    background: #075e55;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px;
+}
+
+.institucional {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.aviso {
+    background: #fff4d6;
+    border-left: 5px solid #d69e00;
+    padding: 18px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.modulos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.modulo {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #dce5e8;
+    box-shadow: 0 3px 8px #0000000a;
+}
+
+.icone {
+    font-size: 35px;
+}
+
+.modulo h2 {
+    color: #075e55;
+    font-size: 20px;
+}
+
+.modulo p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button {
+    background: #e6ecef;
+    color: #52636b;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 14px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    background: #075e55;
+    color: white;
+    padding: 25px;
+    margin-top: 30px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="institucional">
+        PREFEITURA MUNICIPAL DE CAMAÇARI<br>
+        SECRETARIA MUNICIPAL DA SAÚDE<br>
+        DIRETORIA DE VIGILÂNCIA À SAÚDE
+    </div>
+
+    <h1>IMUNIZA CAMAÇARI</h1>
+
+    <p>Sistema de Apoio à Avaliação Vacinal</p>
+
+    <p>Calendário Nacional de Vacinação 2026</p>
+
+</header>
+
+<main>
+
+    <div class="aviso">
+        <strong>VERSÃO EM DESENVOLVIMENTO</strong><br>
+        Ambiente destinado exclusivamente a testes.
+        Não utilizar para decisões assistenciais.
+        As regras vacinais ainda estão em processo
+        de implementação e validação técnica.
+    </div>
+
+    <h2>Módulos do sistema</h2>
+
+    <div class="modulos">
+
+        <div class="modulo">
+            <div class="icone">📋</div>
+            <h2>Avaliação vacinal</h2>
+            <p>
+                Avaliação do histórico vacinal
+                e identificação de doses pendentes.
+            </p>
+            <button disabled>Em desenvolvimento</button>
+        </div>
+
+        <div class="modulo">
+            <div class="icone">📅</div>
+            <h2>Calendário vacinal</h2>
+            <p>
+                Consulta ao calendário nacional
+                de vacinação por faixa etária.
+            </p>
+            <button disabled>Em desenvolvimento</button>
+        </div>
+
+        <div class="modulo">
+            <div class="icone">🗓️</div>
+            <h2>Aprazamento</h2>
+            <p>
+                Cálculo das datas previstas
+                para as próximas doses.
+            </p>
+            <button disabled>Em desenvolvimento</button>
+        </div>
+
+        <div class="modulo">
+            <div class="icone">💉</div>
+            <h2>Imunobiológicos</h2>
+            <p>
+                Consulta aos esquemas vacinais,
+                intervalos e limites etários.
+            </p>
+            <button disabled>Em desenvolvimento</button>
+        </div>
+
+        <div class="modulo">
+            <div class="icone">🛡️</div>
+            <h2>Contraindicações e precauções</h2>
+            <p>
+                Consulta às situações que exigem
+                avaliação individualizada.
+            </p>
+            <button disabled>Em desenvolvimento</button>
+        </div>
+
+        <div class="modulo">
+            <div class="icone">📚</div>
+            <h2>Normativas e manuais</h2>
+            <p>
+                Documentos técnicos relacionados
+                à vacinação.
+            </p>
+            <button disabled>Em desenvolvimento</button>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    IMUNIZA CAMAÇARI — 2026<br>
+    Secretaria Municipal da Saúde<br>
+    Protótipo para validação técnica
+</footer>
+
+</body>
+</html>
