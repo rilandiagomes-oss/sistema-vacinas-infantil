@@ -1,218 +1,27 @@
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>IMUNIZA CAMAÇARI</title>
-
-<style>
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f0f4f7;
-    color: #243746;
-}
-
-header {
-    background: #075e55;
-    color: white;
-    text-align: center;
-    padding: 35px 20px;
-}
-
-header h1 {
-    margin: 10px 0;
-    font-size: 32px;
-}
-
-header p {
-    margin: 8px;
-}
-
-.institucional {
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-main {
-    max-width: 1050px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-.aviso {
-    background: #fff4d6;
-    border-left: 5px solid #d69e00;
-    padding: 18px;
-    border-radius: 6px;
-    margin-bottom: 25px;
-    line-height: 1.6;
-}
-
-.modulos {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-}
-
-.modulo {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #dce5e8;
-    box-shadow: 0 3px 8px #0000000a;
-}
-
-.icone {
-    font-size: 35px;
-}
-
-.modulo h2 {
-    color: #075e55;
-    font-size: 20px;
-}
-
-.modulo p {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-button {
-    background: #e6ecef;
-    color: #52636b;
-    border: none;
-    padding: 12px;
-    border-radius: 6px;
-    width: 100%;
-    font-size: 14px;
-}
-
-button:disabled {
-    cursor: not-allowed;
-}
-
-footer {
-    text-align: center;
-    background: #075e55;
-    color: white;
-    padding: 25px;
-    margin-top: 30px;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-</style>
-</head>
-
-<body>
-
-<header>
-
-    <div class="institucional">
-        PREFEITURA MUNICIPAL DE CAMAÇARI<br>
-        SECRETARIA MUNICIPAL DA SAÚDE<br>
-        DIRETORIA DE VIGILÂNCIA À SAÚDE
-    </div>
-
-    <h1>IMUNIZA CAMAÇARI</h1>
-
-    <p>Sistema de Apoio à Avaliação Vacinal</p>
-
-    <p>Calendário Nacional de Vacinação 2026</p>
-
-</header>
-
-<main>
-
-    <div class="aviso">
-        <strong>VERSÃO EM DESENVOLVIMENTO</strong><br>
-        Ambiente destinado exclusivamente a testes.
-        Não utilizar para decisões assistenciais.
-        As regras vacinais ainda estão em processo
-        de implementação e validação técnica.
-    </div>
-
-    <h2>Módulos do sistema</h2>
-
-    <div class="modulos">
-
-        <div class="modulo">
-            <div class="icone">📋</div>
-            <h2>Avaliação vacinal</h2>
-            <p>
-                Avaliação do histórico vacinal
-                e identificação de doses pendentes.
-            </p>
-            <button disabled>Em desenvolvimento</button>
-        </div>
-
-        <div class="modulo">
-            <div class="icone">📅</div>
-            <h2>Calendário vacinal</h2>
-            <p>
-                Consulta ao calendário nacional
-                de vacinação por faixa etária.
-            </p>
-            <button disabled>Em desenvolvimento</button>
-        </div>
-
-        <div class="modulo">
-            <div class="icone">🗓️</div>
-            <h2>Aprazamento</h2>
-            <p>
-                Cálculo das datas previstas
-                para as próximas doses.
-            </p>
-            <button disabled>Em desenvolvimento</button>
-        </div>
-
-        <div class="modulo">
-            <div class="icone">💉</div>
-            <h2>Imunobiológicos</h2>
-            <p>
-                Consulta aos esquemas vacinais,
-                intervalos e limites etários.
-            </p>
-            <button disabled>Em desenvolvimento</button>
-        </div>
-
-        <div class="modulo">
-            <div class="icone">🛡️</div>
-            <h2>Contraindicações e precauções</h2>
-            <p>
-                Consulta às situações que exigem
-                avaliação individualizada.
-            </p>
-            <button disabled>Em desenvolvimento</button>
-        </div>
-
-        <div class="modulo">
-            <div class="icone">📚</div>
-            <h2>Normativas e manuais</h2>
-            <p>
-                Documentos técnicos relacionados
-                à vacinação.
-            </p>
-            <button disabled>Em desenvolvimento</button>
-        </div>
-
-    </div>
-
-</main>
-
-<footer>
-    IMUNIZA CAMAÇARI — 2026<br>
-    Secretaria Municipal da Saúde<br>
-    Protótipo para validação técnica
-</footer>
-
-</body>
-</html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMUNIZA CAMAÇARI</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#243746;font:16px Arial,sans-serif}header,footer{background:#075e55;color:white;text-align:center;padding:24px}header h1{margin:16px 0 6px}main{max-width:1100px;margin:auto;padding:24px}.aviso{background:#fff4d6;border-left:5px solid #d69e00;padding:16px;margin-bottom:24px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce5e8;border-radius:12px;padding:22px;margin-bottom:16px}h2,h3{color:#075e55}button{background:#075e55;color:white;border:0;border-radius:6px;padding:12px 18px;font:inherit;cursor:pointer}button:disabled{background:#e6ecef;color:#52636b;cursor:not-allowed}button.sec{background:#e6ecef;color:#243746}label{display:block;font-weight:bold;margin:10px 0 5px}input,select{padding:10px;border:1px solid #aab9bd;border-radius:6px;font:inherit;max-width:100%;width:100%}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1px solid #dce5e8;text-align:left}th{background:#e8f2ef}.erro{color:#a12424}.muted{color:#52636b}[hidden]{display:none!important}@media print{header{color:#000;background:white}button,#home,#entry,#back,footer{display:none!important}main{padding:0}section{border:0}body{background:white}}
+</style></head><body><header><small>PREFEITURA MUNICIPAL DE CAMAÇARI<br>SECRETARIA MUNICIPAL DA SAÚDE<br>DIRETORIA DE VIGILÂNCIA À SAÚDE</small><h1>IMUNIZA CAMAÇARI</h1>Sistema de Apoio à Avaliação Vacinal • 2026</header><main><div class="aviso"><strong>VERSÃO EM DESENVOLVIMENTO</strong><br>Somente para testes com dados fictícios. Não utilizar para decisões assistenciais. A validação cronológica não confirma a validade clínica das doses.</div>
+<div id="home"><h2>Módulos do sistema</h2><div class="grid" id="modules"></div></div>
+<div id="assessment" hidden><button class="sec" id="back">← Menu inicial</button><h2>Avaliação da situação vacinal</h2><section><div class="grid"><div><label for="birth">Data de nascimento</label><input type="date" id="birth"></div><div><label for="ref">Data da avaliação</label><input type="date" id="ref"></div></div><p id="age" aria-live="polite">Informe as datas.</p></section>
+<section id="entry"><h3>Registrar dose recebida</h3><form id="doseForm"><div class="grid"><div><label for="vaccine">Imunobiológico</label><select id="vaccine" required></select></div><div><label for="dose">Dose registrada na caderneta</label><select id="dose" required><option value="">Selecione</option><option>DN</option><option>DU</option><option>D1</option><option>D2</option><option>D3</option><option>D4</option><option>R1</option><option>R2</option><option>Dose zero</option><option>Não identificada</option></select></div><div><label for="applied">Data de aplicação</label><input type="date" id="applied" required></div></div><div class="actions"><button type="submit">Adicionar dose</button></div></form><p id="error" class="erro" role="alert"></p></section>
+<section><h3>Histórico informado</h3><div class="scroll"><table><thead><tr><th>Imunobiológico</th><th>Dose</th><th>Aplicação</th><th>Conferência</th><th>Ação</th></tr></thead><tbody id="rows"></tbody></table></div><p id="count"></p><div class="actions"><button id="check">Conferir histórico</button><button class="sec" id="print" disabled>Imprimir histórico</button><button class="sec" id="clear">Limpar avaliação</button></div></section><section id="result" hidden aria-live="polite"><h3>Resultado da conferência</h3><p id="summary"></p><p><strong>Avaliação clínica e aprazamento:</strong> indisponíveis nesta versão. Nenhuma dose é classificada como indicada, contraindicada ou esquema completo.</p></section></div></main><footer>IMUNIZA CAMAÇARI — Protótipo para validação técnica</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);const records=[];
+const vaccines=['BCG','Hepatite B','Pentavalente','VIP','VOP','Rotavírus','Pneumocócica 10v','Pneumocócica 13v','Pneumocócica 15v','Pneumocócica 20v','Meningocócica C','Meningocócica ACWY','Influenza','COVID-19 — Comirnaty','COVID-19 — Spikevax','COVID-19 — produto não identificado','Febre Amarela','Tríplice Viral (SCR)','Tetraviral (SCR + Varicela)','Varicela','DTP','dT','Hepatite A','Outra / não identificada'];
+const modules=['Avaliação vacinal','Calendário vacinal','Aprazamento','Imunobiológicos','Contraindicações e precauções','Normativas e manuais'];
+modules.forEach((name,i)=>{const card=document.createElement('div');card.className='card';const h=document.createElement('h3');h.textContent=name;const b=document.createElement('button');b.textContent=i?'Em desenvolvimento':'Abrir avaliação';b.disabled=!!i;if(!i)b.onclick=()=>{$('home').hidden=true;$('assessment').hidden=false;window.scrollTo(0,0)};card.append(h,b);$('modules').append(card)});
+$('vaccine').add(new Option('Selecione',''));vaccines.forEach(v=>$('vaccine').add(new Option(v,v)));
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s?d:null}
+function addMonths(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n;const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d.getUTCDate(),last)))}
+function age(b,r){let n=(r.getUTCFullYear()-b.getUTCFullYear())*12+r.getUTCMonth()-b.getUTCMonth();if(addMonths(b,n)>r)n--;return `${Math.floor(n/12)} ano(s), ${n%12} mês(es) e ${Math.round((r-addMonths(b,n))/86400000)} dia(s)`}
+function fmt(s){return s.split('-').reverse().join('/')}
+function datesOK(){const b=parse($('birth').value),r=parse($('ref').value);return b&&r&&b<=r&&$('ref').value<=today()}
+function issue(rec){if(!datesOK())return 'Confira nascimento e avaliação';if(!parse(rec.date))return 'Data inválida';if(rec.date<$('birth').value)return 'Anterior ao nascimento';if(rec.date>$('ref').value)return 'Posterior à avaliação';return ''}
+function render(){ $('age').textContent=datesOK()?'Idade na avaliação: '+age(parse($('birth').value),parse($('ref').value)):'Informe datas válidas, sem datas futuras e com nascimento anterior ou igual à avaliação.';$('rows').replaceChildren();const sorted=[...records].sort((a,b)=>a.date.localeCompare(b.date));sorted.forEach(rec=>{const tr=document.createElement('tr');[rec.vaccine,rec.dose,fmt(rec.date),issue(rec)||'Data coerente — não validada clinicamente'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});const td=document.createElement('td'),b=document.createElement('button');b.className='sec';b.textContent='Excluir';b.onclick=()=>{records.splice(records.indexOf(rec),1);render()};td.append(b);tr.append(td);$('rows').append(tr)});$('count').textContent=records.length+' registro(s) informado(s).';$('result').hidden=true;$('print').disabled=true;}
+$('ref').value=today();$('ref').max=today();$('birth').max=today();$('applied').max=today();['birth','ref'].forEach(id=>$(id).addEventListener('change',render));$('back').onclick=()=>{$('assessment').hidden=true;$('home').hidden=false};
+$('doseForm').onsubmit=e=>{e.preventDefault();const rec={vaccine:$('vaccine').value,dose:$('dose').value,date:$('applied').value};const msg=issue(rec)||(!rec.vaccine||!rec.dose?'Preencha todos os campos.':'')||(records.some(x=>x.vaccine===rec.vaccine&&x.date===rec.date)?'Já existe registro desse imunobiológico nesta data. Confira a caderneta.':'');$('error').textContent=msg;if(msg)return;records.push(rec);$('doseForm').reset();render()};
+$('check').onclick=()=>{const bad=records.filter(issue).length;$('result').hidden=false;$('summary').textContent=!datesOK()?'Corrija as datas de nascimento e avaliação.':bad?`${bad} registro(s) com inconsistência cronológica.`:records.length?`${records.length} registro(s) sem inconsistência cronológica básica. Isso não comprova validade vacinal.`:'Nenhuma dose informada. Isso não significa ausência de vacinação.';$('print').disabled=!datesOK()||bad>0};$('print').onclick=()=>window.print();$('clear').onclick=()=>{if(confirm('Limpar todos os dados desta avaliação?')){records.length=0;$('birth').value='';$('ref').value=today();$('doseForm').reset();$('error').textContent='';render()}};render();
+</script></body></html>
