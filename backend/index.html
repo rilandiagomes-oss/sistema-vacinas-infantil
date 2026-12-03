@@ -4,7 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IMUNIZA CAMAÇARI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#173832;font:16px Arial,sans-serif}header{background:#075e55;color:white;padding:22px;text-align:center}h1{margin:8px}main{max-width:850px;margin:20px auto;padding:0 14px}section{background:white;border:1px solid #d5e2df;border-radius:10px;padding:18px;margin-bottom:14px}h2{font-size:19px;margin:0 0 14px}.warn{background:#fff4d9;padding:12px;border-radius:6px;font-size:14px}.age{display:flex;gap:12px;flex-wrap:wrap}input[type=number]{width:90px;padding:10px;border:1px solid #9ab3ad;border-radius:5px} .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid #e1eae8;flex-wrap:wrap}.line:nth-child(even){background:#f5f9f8}.checks{display:flex;gap:14px;flex-wrap:wrap}label{cursor:pointer}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#075e55}button{padding:14px;border:0;border-radius:6px;font-size:16px;cursor:pointer;background:#075e55;color:white;font-weight:bold}button.secondary{background:#e6efed;color:#075e55}li{margin:8px 0}small{color:#526862}select{padding:8px;max-width:100%}footer{text-align:center;padding:15px;font-size:12px} .actions{display:flex;gap:10px;flex-wrap:wrap}.result{border-left:4px solid #075e55;padding-left:12px} .result.lost{border-left-color:#b42318}.result.lost h3{color:#b42318}.result.check{border-left-color:#b7791f}</style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#173832;font:16px Arial,sans-serif}header{background:#075e55;color:white;padding:22px;text-align:center}h1{margin:8px}main{max-width:1050px;margin:20px auto;padding:0 14px}section{background:white;border:1px solid #d5e2df;border-radius:10px;padding:18px;margin-bottom:14px}h2{font-size:19px;margin:0 0 14px}.warn{background:#fff4d9;padding:12px;border-radius:6px;font-size:14px}.age{display:flex;gap:12px;flex-wrap:wrap}input[type=number]{width:90px;padding:10px;border:1px solid #9ab3ad;border-radius:5px} .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid #e1eae8;flex-wrap:wrap}.line:nth-child(even){background:#f5f9f8}.checks{display:flex;gap:14px;flex-wrap:wrap}label{cursor:pointer}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#075e55}button{padding:14px;border:0;border-radius:6px;font-size:16px;cursor:pointer;background:#075e55;color:white;font-weight:bold}button.secondary{background:#e6efed;color:#075e55}li{margin:8px 0}small{color:#526862}select{padding:8px;max-width:100%}footer{text-align:center;padding:15px;font-size:12px} .actions{display:flex;gap:10px;flex-wrap:wrap}.result{border-left:4px solid #075e55;padding-left:12px} .result.lost{border-left-color:#b42318}.result.lost h3{color:#b42318}.result.check{border-left-color:#b7791f}
+.age-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.age-card{border:1px solid #d5e2df;border-radius:8px;overflow:hidden;background:#fff}.age-card h3{margin:0;padding:10px 14px;background:#075e55;color:white;font-size:16px}.age-card label{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid #edf2f0;line-height:1.35}.age-card label:last-child{border:0}.age-card input{flex-shrink:0}.age-card label:has(input:checked){background:#e5f4ec}.age-card.legacy{grid-column:1/-1}.legacy .dose-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.age-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legacy .dose-list{grid-template-columns:1fr 1fr}}@media(max-width:480px){.age-grid,.legacy .dose-list{grid-template-columns:1fr}}.result.future{border-left-color:#2563eb}.result.complete{border-left-color:#45845c}
+</style>
 <header>
 <small style="color:white">PREFEITURA DE CAMAÇARI • SECRETARIA MUNICIPAL DA SAÚDE</small>
 <h1>IMUNIZA CAMAÇARI</h1> Avaliação da situação vacinal infantil</header>
@@ -29,9 +31,9 @@
 <section>
 <h2>2. Doses registradas na caderneta</h2>
 <p>
-<small>Marque as doses documentadas. Não marque doses presumidas.</small>
+<small>Marque as doses documentadas, mesmo se aplicadas em atraso. A idade do quadro é a idade prevista no calendário, não a idade real da aplicação. Não marque a mesma aplicação duas vezes.</small>
 </p>
-<div id="vaccines">
+<div id="vaccines" class="age-grid">
 </div>
 <details>
 <summary>Informações complementares (quando aplicáveis)</summary>
@@ -58,7 +60,7 @@
 </form>
 <section id="out" hidden aria-live="polite">
 </section>
-<footer>Referência: Instrução Normativa CNV 2026, 4ª edição, 08/10/2026. Escopo: rotina infantil de 0 a 6 anos. Sem armazenamento de dados.</footer>
+<footer>Versão 5 • Referência: Instrução Normativa CNV 2026, 4ª edição, 08/10/2026. Escopo: rotina infantil de 0 a 6 anos. Sem armazenamento de dados.</footer>
 </main><script>
 
 const groups={bcg:['BCG','DU'],hb:['Hepatite B neonatal','DN'],penta:['Pentavalente','D1','D2','D3'],vip:['VIP','D1','D2','D3','R1','R2'],rota:['Rotavírus','D1','D2'],pc10:['Pneumocócica 10v','D1','D2','R'],pc20:['Pneumocócica 20v','D1','D2','R'],mc:['Meningocócica C','D1','D2','R'],ac:['Meningocócica ACWY','DU/R'],flu:['Influenza — temporada atual','D1','D2'],cov:['COVID-19','D1','D2','D3'],fa:['Febre Amarela','D1','R'],scr:['Tríplice Viral','D1','D2'],tet:['Tetraviral','DU'],dtp:['DTP','R1','R2'],vz:['Varicela','D1','D2'],ha:['Hepatite A','DU']};
@@ -73,6 +75,40 @@ if(age<12){if(count('ac')||has('mc',2))check.push('Meningocócica: conferir idad
 
 if(age>=72&&!count('flu'))check.push('Influenza: faixa infantil universal encerrada; avaliar outros grupos prioritários.');if(age>=60&&!count('cov'))check.push('COVID-19: faixa infantil universal encerrada; avaliar grupos prioritários.');if(age>=6&&age<72){if(gap('flu'))check.push('Influenza: conferir sequência.');else if(!count('flu'))due.push('Influenza — '+(opt.fluold?'dose anual':'D1 se primovacinação; conferir temporadas anteriores'));else if(!opt.fluold&&count('flu')===1)check.push('Influenza — D2 se primovacinação; intervalo de 30 dias.');else complete.push('Influenza — temporada atual (conferir histórico)');}if(age>=6&&age<60){if(!opt.covprod||opt.covprod==='mix')check.push('COVID-19: identificar fabricante e histórico para definir esquema.');else if(opt.covprod==='mod'&&count('cov')>2)check.push('COVID-19: conferir histórico.');else if(opt.covprod==='mod'){if(gap('cov'))check.push('COVID-19: conferir sequência.');else if(count('cov')===2)complete.push('COVID-19 Moderna');else if(count('cov')===1)check.push('COVID-19 Moderna — D2, conferir 4 semanas.');else due.push('COVID-19 Moderna — D1 (confirmar disponibilidade e apresentação).');}else seq('cov',[6,7,9],60,['4 semanas','8 semanas']);}
 
-if(age>=60&&count('fa')===1)check.push('Febre Amarela: conferir se primeira dose foi antes dos 5 anos.');else if(age>=60&&!count('fa'))due.push('Febre Amarela — dose única de rotina');else seq('fa',[9,48],84,['mínimo de 30 dias']);if(count('tet'))check.push('Tríplice viral / Varicela: conferir componentes e evitar dupla contagem da tetraviral.');else {seq('scr',[12,15],84,['30 dias']);if(age>=15&&!count('vz'))check.push('Varicela — D1: verificar histórico de doença e vacinas vivas.');else seq('vz',[15,48],84,['3 meses']);}if(count('penta')===3&&!gap('penta')){if(!count('dtp')&&age>=15)check.push('DTP — R1: conferir 6 meses após penta D3.');else seq('dtp',[15,48],84,['6 meses']);}else if(age>=15)check.push('DTP: conferir esquema básico antes dos reforços.');seq('ha',[15],60);return {due,lost,check,future,complete};}
+if(age>=60&&count('fa')===1)check.push('Febre Amarela: conferir se primeira dose foi antes dos 5 anos.');else if(age>=60&&!count('fa'))due.push('Febre Amarela — dose única de rotina');else seq('fa',[9,48],84,['mínimo de 30 dias']);if(count('tet')){check.push('Tríplice viral: tetraviral contém SCR; conferir aplicações distintas, idades e intervalos antes de definir doses.');let total=count('vz')+count('tet');if(total>=2)check.push('Varicela: '+total+' registros contendo varicela (incluindo tetraviral). Se forem duas aplicações distintas e válidas, esquema completo; evitar dupla contagem.');else if(age>=48)check.push('Varicela — avaliar D2: há uma dose registrada de tetraviral; conferir validade, intervalo e histórico de doença.');else future.push('Varicela — avaliar D2 aos 4 anos, conforme validade da tetraviral.');}else {seq('scr',[12,15],84,['30 dias']);if(age>=15&&!count('vz'))check.push('Varicela — D1: verificar histórico de doença e vacinas vivas.');else seq('vz',[15,48],84,['3 meses']);}if(count('penta')===3&&!gap('penta')){if(!count('dtp')&&age>=15)check.push('DTP — R1: conferir 6 meses após penta D3.');else seq('dtp',[15,48],84,['6 meses']);}else if(age>=15)check.push('DTP: conferir esquema básico antes dos reforços.');seq('ha',[15],60);return {due,lost,check,future,complete};}
 
-const form=document.getElementById('form'),out=document.getElementById('out');for(const [k,[name,...ds]] of Object.entries(groups)){let row=document.createElement('div');row.className='line';row.innerHTML='<b>'+name+'</b><div class="checks">'+ds.map((d,i)=>`<label><input type="checkbox" id="${k}${i}">${d}</label>`).join('')+'</div>';document.getElementById('vaccines').append(row)}form.addEventListener('input',()=>out.hidden=true);form.addEventListener('reset',()=>out.hidden=true);form.addEventListener('submit',e=>{e.preventDefault();let age=+document.getElementById('y').value*12+ +document.getElementById('m').value,days=+document.getElementById('d').value;let h=Object.fromEntries(Object.entries(groups).map(([k,g])=>[k,g.slice(1).map((_,i)=>document.getElementById(k+i).checked)]));let r=evaluate(age,days,h,{fluold:document.getElementById('fluold').checked,covprod:document.getElementById('covprod').value,vop:document.getElementById('vop').checked});out.innerHTML='<h2>Resultado preliminar</h2><p class="warn">Conferir validade de todas as doses, datas, condições clínicas, contraindicações e simultaneidade antes de qualquer administração. A marcação não comprova validade.</p>';for(let [key,title] of [['due','Possíveis doses pendentes pela idade'],['lost','Perda da oportunidade vacinal — limite etário'],['check','Conferência necessária'],['future','Agenda futura'],['complete','Esquemas marcados como completos']]){let el=document.createElement('div');el.className='result '+key;let heading=document.createElement('h3');heading.textContent=title;el.append(heading);let ul=document.createElement('ul');for(let s of r[key].length?r[key]:['Nenhum item identificado']){let li=document.createElement('li');li.textContent=s;ul.append(li)}el.append(ul);out.append(el)}out.hidden=false;out.scrollIntoView({behavior:'smooth'});});</script></html>
+const form=document.getElementById('form'),out=document.getElementById('out');// Agenda oportuna — CNV 2026, edição de 08/10/2026.
+const agenda = [
+ ['Ao nascer',['bcg0','hb0']],
+ ['2 meses',['penta0','vip0','rota0','pc200']],
+ ['3 meses',['mc0']],
+ ['4 meses',['penta1','vip1','rota1','pc101']],
+ ['5 meses',['mc1']],
+ ['6 meses',['penta2','vip2','flu0','cov0']],
+ ['7 meses',['flu1','cov1']],
+ ['9 meses',['fa0','cov2']],
+ ['12 meses',['pc202','ac0','scr0']],
+ ['15 meses',['dtp0','vip3','ha0','scr1','vz0']],
+ ['4 anos',['dtp1','vip4','fa1','vz1']],
+ ['Outros registros na caderneta',['pc100','pc102','pc201','mc2','tet0']]
+];
+const labels = {};
+for (const [k,[name,...ds]] of Object.entries(groups)) {
+  ds.forEach((d,i)=>labels[k+i]=name+' — '+d);
+}
+labels.flu0='Influenza — D1 ou dose anual';
+labels.flu1='Influenza — D2 (primovacinação)';
+labels.cov2='COVID-19 — D3 (conforme produto)';
+for (const [title,ids] of agenda) {
+  const card=document.createElement('div');
+  card.className='age-card'+(title.startsWith('Outros')?' legacy':'');
+  const heading=document.createElement('h3'); heading.textContent=title; card.append(heading);
+  const list=document.createElement('div'); list.className='dose-list';
+  for (const id of ids) {
+    const label=document.createElement('label');
+    const input=document.createElement('input'); input.type='checkbox'; input.id=id;
+    label.append(input,document.createTextNode(labels[id])); list.append(label);
+  }
+  card.append(list); document.getElementById('vaccines').append(card);
+}
+form.addEventListener('input',()=>out.hidden=true);form.addEventListener('reset',()=>out.hidden=true);form.addEventListener('submit',e=>{e.preventDefault();let age=+document.getElementById('y').value*12+ +document.getElementById('m').value,days=+document.getElementById('d').value;let h=Object.fromEntries(Object.entries(groups).map(([k,g])=>[k,g.slice(1).map((_,i)=>document.getElementById(k+i).checked)]));let r=evaluate(age,days,h,{fluold:document.getElementById('fluold').checked,covprod:document.getElementById('covprod').value,vop:document.getElementById('vop').checked});out.innerHTML='<h2>Resultado preliminar</h2><p class="warn">Conferir validade de todas as doses, datas, condições clínicas, contraindicações e simultaneidade antes de qualquer administração. A marcação não comprova validade.</p>';for(let [key,title] of [['due','Possíveis doses pendentes pela idade'],['lost','Perda da oportunidade vacinal — limite etário'],['check','Conferência necessária'],['future','Agenda futura'],['complete','Esquemas marcados como completos']]){let el=document.createElement('div');el.className='result '+key;let heading=document.createElement('h3');heading.textContent=title;el.append(heading);let ul=document.createElement('ul');for(let s of r[key].length?r[key]:['Nenhum item identificado']){let li=document.createElement('li');li.textContent=s;ul.append(li)}el.append(ul);out.append(el)}out.hidden=false;out.scrollIntoView({behavior:'smooth'});});</script></html>
