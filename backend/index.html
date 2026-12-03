@@ -37,6 +37,7 @@
 </div>
 <details>
 <summary>Informações complementares (quando aplicáveis)</summary>
+<p><label><input type="checkbox" id="vzill"> História pregressa de varicela</label></p>
 <p>Influenza: <label>
 <input type="checkbox" id="fluold"> dose em temporada anterior</label>
 </p>
@@ -60,12 +61,12 @@
 </form>
 <section id="out" hidden aria-live="polite">
 </section>
-<footer>Versão 5 • Referência: Instrução Normativa CNV 2026, 4ª edição, 08/10/2026. Escopo: rotina infantil de 0 a 6 anos. Sem armazenamento de dados.</footer>
+<footer>Versão 6 • Referência: Instrução Normativa CNV 2026, 4ª edição, 08/10/2026. Escopo: rotina infantil de 0 a 6 anos. Sem armazenamento de dados.</footer>
 </main><script>
 
 const groups={bcg:['BCG','DU'],hb:['Hepatite B neonatal','DN'],penta:['Pentavalente','D1','D2','D3'],vip:['VIP','D1','D2','D3','R1','R2'],rota:['Rotavírus','D1','D2'],pc10:['Pneumocócica 10v','D1','D2','R'],pc20:['Pneumocócica 20v','D1','D2','R'],mc:['Meningocócica C','D1','D2','R'],ac:['Meningocócica ACWY','DU/R'],flu:['Influenza — temporada atual','D1','D2'],cov:['COVID-19','D1','D2','D3'],fa:['Febre Amarela','D1','R'],scr:['Tríplice Viral','D1','D2'],tet:['Tetraviral','DU'],dtp:['DTP','R1','R2'],vz:['Varicela','D1','D2'],ha:['Hepatite A','DU']};
 
-function evaluate(age,days,h,opt={}){let due=[],check=[],future=[],complete=[],lost=[];const has=(k,i)=>!!h[k]?.[i],count=k=>(h[k]||[]).filter(Boolean).length;const add=(a,s)=>a.push(s);const gap=(k)=>{let a=h[k]||[];return a.some((v,i)=>v&&a.slice(0,i).some(x=>!x))};function seq(k,ages,max,intervals=[]){let name=groups[k][0],n=count(k);if(gap(k)){add(check,name+': conferir sequência registrada');return}if(n===ages.length){add(complete,name);return}if(age>=max){add(lost,name+' — '+groups[k][n+1]+': limite etário de rotina ultrapassado; conferir histórico e alternativas');return}let s=name+' — '+groups[k][n+1];if(age<ages[n]){add(future,s+' (agenda: '+ages[n]+' meses)');return}if(n){add(check,s+' — conferir data e intervalo '+(intervals[n-1]||'da dose anterior'));}else add(due,s)}
+function evaluate(age,days,h,opt={}){let due=[],check=[],future=[],complete=[],lost=[];const has=(k,i)=>!!h[k]?.[i],count=k=>(h[k]||[]).filter(Boolean).length;const add=(a,s)=>a.push(s);const gap=(k)=>{let a=h[k]||[];return a.some((v,i)=>v&&a.slice(0,i).some(x=>!x))};function seq(k,ages,max,intervals=[]){let name=groups[k][0],n=count(k);if(gap(k)){add(check,name+': conferir sequência registrada');return}if(n===ages.length){add(complete,name);return}if(age>=max){add(lost,name+' — '+groups[k][n+1]+': limite etário de rotina ultrapassado; conferir histórico e alternativas');return}let s=name+' — '+groups[k][n+1];if(age<ages[n]){add(future,s+' (agenda: '+ages[n]+' meses)');return}if(n){add(due,s+' — pendente; confirmar intervalo '+(intervals[n-1]||'da dose anterior')+' antes de administrar.');add(check,s+' — conferir data da dose anterior.');}else add(due,s)}
 
 seq('bcg',[0],60);if(!count('bcg')&&age<60)check.push('BCG: conferir peso mínimo de 2 kg, histórico e contraindicações.');if(count('hb'))complete.push('Hepatite B neonatal');else if(age===0)due.push('Hepatite B — dose neonatal');else if(age===1&&days===0)check.push('Hepatite B neonatal: confirmar data de nascimento e limite de 1 mês.');else lost.push('Hepatite B — dose neonatal: limite de 1 mês ultrapassado. Atualizar proteção com pentavalente conforme histórico (p. 7).');seq('penta',[2,4,6],84,['60 dias','60 dias; D1–D3 ≥ 4 meses']);if(opt.vop)check.push('Poliomielite: conferir histórico VOP antes de definir doses.');else seq('vip',[2,4,6,15,48],60,['60 dias','60 dias','6 meses','6 meses']);if(gap('rota'))check.push('Rotavírus: conferir sequência.');else if(count('rota')===2)complete.push('Rotavírus');else if(!count('rota')&&age>=12)lost.push('Rotavírus — D1 e D2: limite para iniciar o esquema ultrapassado (11 meses e 29 dias; p. 17).');else if(age>=24)lost.push('Rotavírus — D2: limite de 23 meses e 29 dias ultrapassado (p. 17).');else if((age===11||age===23)&&days===30)check.push('Rotavírus: conferir limite etário pela data de nascimento.');else seq('rota',[2,4],24,['60 dias; D2 até 23 meses e 29 dias']);
 
@@ -75,7 +76,36 @@ if(age<12){if(count('ac')||has('mc',2))check.push('Meningocócica: conferir idad
 
 if(age>=72&&!count('flu'))check.push('Influenza: faixa infantil universal encerrada; avaliar outros grupos prioritários.');if(age>=60&&!count('cov'))check.push('COVID-19: faixa infantil universal encerrada; avaliar grupos prioritários.');if(age>=6&&age<72){if(gap('flu'))check.push('Influenza: conferir sequência.');else if(!count('flu'))due.push('Influenza — '+(opt.fluold?'dose anual':'D1 se primovacinação; conferir temporadas anteriores'));else if(!opt.fluold&&count('flu')===1)check.push('Influenza — D2 se primovacinação; intervalo de 30 dias.');else complete.push('Influenza — temporada atual (conferir histórico)');}if(age>=6&&age<60){if(!opt.covprod||opt.covprod==='mix')check.push('COVID-19: identificar fabricante e histórico para definir esquema.');else if(opt.covprod==='mod'&&count('cov')>2)check.push('COVID-19: conferir histórico.');else if(opt.covprod==='mod'){if(gap('cov'))check.push('COVID-19: conferir sequência.');else if(count('cov')===2)complete.push('COVID-19 Moderna');else if(count('cov')===1)check.push('COVID-19 Moderna — D2, conferir 4 semanas.');else due.push('COVID-19 Moderna — D1 (confirmar disponibilidade e apresentação).');}else seq('cov',[6,7,9],60,['4 semanas','8 semanas']);}
 
-if(age>=60&&count('fa')===1)check.push('Febre Amarela: conferir se primeira dose foi antes dos 5 anos.');else if(age>=60&&!count('fa'))due.push('Febre Amarela — dose única de rotina');else seq('fa',[9,48],84,['mínimo de 30 dias']);if(count('tet')){check.push('Tríplice viral: tetraviral contém SCR; conferir aplicações distintas, idades e intervalos antes de definir doses.');let total=count('vz')+count('tet');if(total>=2)check.push('Varicela: '+total+' registros contendo varicela (incluindo tetraviral). Se forem duas aplicações distintas e válidas, esquema completo; evitar dupla contagem.');else if(age>=48)check.push('Varicela — avaliar D2: há uma dose registrada de tetraviral; conferir validade, intervalo e histórico de doença.');else future.push('Varicela — avaliar D2 aos 4 anos, conforme validade da tetraviral.');}else {seq('scr',[12,15],84,['30 dias']);if(age>=15&&!count('vz'))check.push('Varicela — D1: verificar histórico de doença e vacinas vivas.');else seq('vz',[15,48],84,['3 meses']);}if(count('penta')===3&&!gap('penta')){if(!count('dtp')&&age>=15)check.push('DTP — R1: conferir 6 meses após penta D3.');else seq('dtp',[15,48],84,['6 meses']);}else if(age>=15)check.push('DTP: conferir esquema básico antes dos reforços.');seq('ha',[15],60);return {due,lost,check,future,complete};}
+// Febre amarela: p. 30; após 5 anos depende da idade da primeira dose.
+if(age>=60&&count('fa')===1){
+  check.push('Febre Amarela — verificar idade na D1: se antes dos 5 anos, avaliar reforço com intervalo mínimo de 30 dias.');
+}else if(age>=60&&!count('fa'))due.push('Febre Amarela — dose única de rotina');
+else seq('fa',[9,48],84,['mínimo de 30 dias']);
+
+// Componentes SCR e varicela: p. 38 e 42–43. Tetraviral conta para ambos.
+function combined(k,ages,interval){
+  const name=groups[k][0], n=count(k)+count('tet');
+  if(gap(k)&&!count('tet')){check.push(name+': conferir sequência registrada.');return;}
+  if(count('tet'))check.push(name+': confirmar que tetraviral e registros monovalentes são aplicações distintas e válidas.');
+  if(n>=2){complete.push(name+' — duas doses registradas; confirmar validade e ausência de duplicidade.');return;}
+  if(age<ages[n]){future.push(name+' — D'+(n+1)+' (agenda: '+ages[n]+' meses)');return;}
+  if(k==='vz'&&opt.vzill){check.push('Varicela — história pregressa da doença informada; avaliar antes de indicar vacinação.');return;}
+  const msg=name+' — D'+(n+1)+'; '+(n?'confirmar intervalo de '+interval+' após a dose anterior.':'confirmar critérios de vacinação.');
+  due.push(msg+(k==='vz'?' Verificar história pregressa da doença.':''));
+  if(n)check.push(name+' — conferir data e validade da dose anterior.');
+}
+combined('scr',[12,15],'30 dias');
+combined('vz',[15,48],'3 meses');
+
+// DTP: p. 41; reforços após esquema básico, com intervalo de 6 meses.
+if(count('penta')===3&&!gap('penta')){
+  if(!count('dtp')&&age>=15){
+    due.push('DTP — R1; confirmar intervalo de 6 meses após penta D3.');
+    check.push('DTP — conferir data da terceira dose de pentavalente.');
+    if(age>=78)check.push('DTP — se não houver tempo para R2 antes dos 7 anos, seguir orientação de dT 10 anos após R1 (p. 41).');
+  }else seq('dtp',[15,48],84,['6 meses']);
+}else if(age>=15)check.push('DTP: conferir esquema básico antes dos reforços.');
+seq('ha',[15],60);return {due,lost,check,future,complete};}
 
 const form=document.getElementById('form'),out=document.getElementById('out');// Agenda oportuna — CNV 2026, edição de 08/10/2026.
 const agenda = [
@@ -111,4 +141,4 @@ for (const [title,ids] of agenda) {
   }
   card.append(list); document.getElementById('vaccines').append(card);
 }
-form.addEventListener('input',()=>out.hidden=true);form.addEventListener('reset',()=>out.hidden=true);form.addEventListener('submit',e=>{e.preventDefault();let age=+document.getElementById('y').value*12+ +document.getElementById('m').value,days=+document.getElementById('d').value;let h=Object.fromEntries(Object.entries(groups).map(([k,g])=>[k,g.slice(1).map((_,i)=>document.getElementById(k+i).checked)]));let r=evaluate(age,days,h,{fluold:document.getElementById('fluold').checked,covprod:document.getElementById('covprod').value,vop:document.getElementById('vop').checked});out.innerHTML='<h2>Resultado preliminar</h2><p class="warn">Conferir validade de todas as doses, datas, condições clínicas, contraindicações e simultaneidade antes de qualquer administração. A marcação não comprova validade.</p>';for(let [key,title] of [['due','Possíveis doses pendentes pela idade'],['lost','Perda da oportunidade vacinal — limite etário'],['check','Conferência necessária'],['future','Agenda futura'],['complete','Esquemas marcados como completos']]){let el=document.createElement('div');el.className='result '+key;let heading=document.createElement('h3');heading.textContent=title;el.append(heading);let ul=document.createElement('ul');for(let s of r[key].length?r[key]:['Nenhum item identificado']){let li=document.createElement('li');li.textContent=s;ul.append(li)}el.append(ul);out.append(el)}out.hidden=false;out.scrollIntoView({behavior:'smooth'});});</script></html>
+form.addEventListener('input',()=>out.hidden=true);form.addEventListener('reset',()=>out.hidden=true);form.addEventListener('submit',e=>{e.preventDefault();let age=+document.getElementById('y').value*12+ +document.getElementById('m').value,days=+document.getElementById('d').value;let h=Object.fromEntries(Object.entries(groups).map(([k,g])=>[k,g.slice(1).map((_,i)=>document.getElementById(k+i).checked)]));let r=evaluate(age,days,h,{vzill:document.getElementById('vzill').checked,fluold:document.getElementById('fluold').checked,covprod:document.getElementById('covprod').value,vop:document.getElementById('vop').checked});out.innerHTML='<h2>Resultado preliminar</h2><p class="warn">Conferir validade de todas as doses, datas, condições clínicas, contraindicações e simultaneidade antes de qualquer administração. A marcação não comprova validade.</p>';for(let [key,title] of [['due','Doses pendentes pela idade — confirmar critérios antes de administrar'],['lost','Perda da oportunidade vacinal — limite etário'],['check','Conferência necessária'],['future','Agenda futura'],['complete','Esquemas marcados como completos']]){let el=document.createElement('div');el.className='result '+key;let heading=document.createElement('h3');heading.textContent=title;el.append(heading);let ul=document.createElement('ul');for(let s of r[key].length?r[key]:['Nenhum item identificado']){let li=document.createElement('li');li.textContent=s;ul.append(li)}el.append(ul);out.append(el)}out.hidden=false;out.scrollIntoView({behavior:'smooth'});});</script></html>
